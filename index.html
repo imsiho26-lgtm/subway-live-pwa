@@ -2343,6 +2343,21 @@
         body.appendChild(box);
       });
 
+      const seenMissing = new Set();
+      findLinesForStation(currentStation).forEach(l => {
+        const pid = l.parent || l.id;
+        if (seenMissing.has(pid) || byLine.has(pid) || byLine.has(l.id)) return;
+        seenMissing.add(pid);
+        const box = document.createElement("div");
+        box.className = "group-box";
+        box.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-top:8px;";
+        box.innerHTML = `
+          <span class="line-pill" style="background:${l.color}">${l.name}</span>
+          <span style="font-size:12px;color:var(--muted);">현재 접근 중인 열차 없음</span>
+        `;
+        body.appendChild(box);
+      });
+
       requestAnimationFrame(() => {
         body.querySelectorAll(".next-eta-row").forEach(row => {
           const track = row.querySelector(".next-eta-track");
