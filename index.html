@@ -1136,7 +1136,7 @@
       for (const h of nodes.halos) {
         h.setAttribute("r", (9 * dotScale).toFixed(2));
       }
-      const hitR = Math.max(4.5, 13 / mapZoom).toFixed(2);
+      const hitR = Math.max(7, 24 / mapZoom).toFixed(2);
       for (const h of nodes.hits) {
         h.setAttribute("r", hitR);
       }
@@ -1375,6 +1375,7 @@
         const onActive = !activeStations || activeStations.has(st);
 
         const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "st-node");
         g.style.cursor = onActive ? "pointer" : "default";
         if (!onActive) g.style.pointerEvents = "none";
         g.setAttribute("opacity", onActive ? "1" : "0.1");
@@ -1986,7 +1987,7 @@
 
     function endPointer(e) {
       const wasSingleTap = !dragMoved && pointers.size === 1 && !(e.target && e.target.closest && e.target.closest(".map-top-bar, .map-controls"));
-      const isInteractiveMapNode = !!(e.target && e.target.closest && e.target.closest(".st-hit, .st-label, #trainLayer"));
+      const isInteractiveMapNode = !!(e.target && e.target.closest && e.target.closest(".st-node, .st-hit, .st-dot, .st-pie, .st-halo, .st-label, #trainLayer"));
       if (vpEl.hasPointerCapture && vpEl.hasPointerCapture(e.pointerId)) {
         try { vpEl.releasePointerCapture(e.pointerId); } catch (_) {}
       }
